@@ -69,6 +69,10 @@ def main() -> int:
             "content": base64.b64encode((ROOT / rel).read_bytes()).decode(),
         }
         if status == 200 and current.get("sha"):
+            remote = base64.b64decode(current.get("content", ""))
+            if remote == (ROOT / rel).read_bytes():
+                print(rel.as_posix(), "unchanged, skipped")
+                continue
             payload["sha"] = current["sha"]
         status, resp = _gateway_request(gateway, "PUT", api, payload)
         print(rel.as_posix(), status,
