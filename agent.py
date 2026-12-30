@@ -492,7 +492,7 @@ class Handler(BaseHTTPRequestHandler):
             Handler.last_patrol = now
             deals, notes = patrol(now, offline=offline)
             md_path, _ = write_report(deals, notes, now)
-            self.state = {"deals": deals, "notes": notes}
+            Handler.state = {"deals": deals, "notes": notes}
             if self.path == "/api/run":
                 return self._json(200, {"ok": True, "deals": len(deals),
                                         "report": md_path.name, "notes": notes})
